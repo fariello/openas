@@ -4,7 +4,7 @@
   "role": "target",
   "placements": {
     "system": "target-tracked",
-    "config_project": "companion-tracked",
+    "config_project": "target-tracked",
     "config_local": "home-untracked",
     "state_durable": "companion-tracked",
     "state_runtime": "home-untracked",
@@ -12,7 +12,7 @@
   },
   "git_policies": {
     "system": "target-git",
-    "config_project": "companion-git",
+    "config_project": "target-git",
     "config_local": "untracked",
     "state_durable": "companion-git",
     "state_runtime": "untracked",
@@ -37,7 +37,8 @@
     "graduation_ready": "2026-11-21",
     "spec_requirement_ids": "2026-11-21",
     "ipd_begin_receipt": "2026-11-21",
-    "ipd_plan_format": "2026-11-21"
+    "ipd_plan_format": "2026-11-21",
+    "mnemonic_setid": "2026-12-06"
   },
   "metadata_schema": 1
 }
