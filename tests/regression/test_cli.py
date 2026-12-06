@@ -28,7 +28,7 @@ def run_cli(*args):
 
 
 def test_tests_import_openas_from_checkout_src(tmp_path):
-    """mux2cz: pytest and CLI subprocesses import openas from this checkout's src/."""
+    """77tid-sef69: pytest and CLI subprocesses import openas from this checkout's src/."""
     import openas
 
     assert _is_inside(_SRC_DIR, openas.__file__), (
@@ -155,7 +155,7 @@ def test_format_bytes_units():
 
 
 def test_cli_write_broadcast_single_read_identical_outputs_and_messages(tmp_path, monkeypatch, capsys):
-    """p1f3dc E-01: CLI --write broadcasts to multiple targets with a single source read."""
+    """81som-xar58 E-01: CLI --write broadcasts to multiple targets with a single source read."""
     import gzip
     from openas import OpenAsReader
     from openas.openas import main as cli_main
@@ -229,7 +229,7 @@ def test_cli_write_broadcast_single_read_identical_outputs_and_messages(tmp_path
 
 
 def test_cli_write_broadcast_closes_handles_on_writer_error(tmp_path, monkeypatch):
-    """p1f3dc E-01: CLI --write closes reader and all opened writers cleanly on writer failure."""
+    """81som-xar58 E-01: CLI --write closes reader and all opened writers cleanly on writer failure."""
     from openas import OpenAsReader, OpenAsWriter, ReadOnlyProtocolError
     from openas.openas import main as cli_main
 
@@ -401,7 +401,7 @@ def test_cli_redacts_url_credentials_and_format_bytes_negative(monkeypatch, caps
 
 
 def test_cli_empty_file_zero_rate_includes_byte_unit(tmp_path):
-    """iev841 E-05: CLI --read and --write format zero byte-rate as (0.0B/s) instead of (0/s)."""
+    """44guw-duv16 E-05: CLI --read and --write format zero byte-rate as (0.0B/s) instead of (0/s)."""
     empty_src = tmp_path / "empty.txt"
     empty_src.write_text("", encoding="utf-8")
     empty_dst = tmp_path / "empty_out.txt"
@@ -432,7 +432,7 @@ def test_cli_empty_file_zero_rate_includes_byte_unit(tmp_path):
 
 
 def test_cli_binary_crlf_no_trailing_newline_and_help(tmp_path):
-    """a224p3 E-04: CLI preserves non-UTF-8 binary and CRLF bytes, counts lines accurately, and documents chunked binary mode."""
+    """49sar-hiq37 E-04: CLI preserves non-UTF-8 binary and CRLF bytes, counts lines accurately, and documents chunked binary mode."""
     import gzip
 
     # 1. --help reflects binary and text 64 KiB chunked streaming
@@ -509,7 +509,7 @@ def test_cli_binary_crlf_no_trailing_newline_and_help(tmp_path):
     ],
 )
 def test_cli_write_archive_prevalidation_leaves_earlier_outputs_untouched(tmp_path, archive_suffix):
-    """was3ig E-05: CLI --write rejects archive targets before creating, modifying, or backing up earlier outputs."""
+    """12yir-yom19 E-05: CLI --write rejects archive targets before creating, modifying, or backing up earlier outputs."""
     src = tmp_path / "source.txt"
     src.write_bytes(b"fresh payload\n")
 
@@ -544,7 +544,7 @@ def test_cli_write_archive_prevalidation_leaves_earlier_outputs_untouched(tmp_pa
 
 
 def test_cli_write_missing_source_preserves_existing_destination_without_backup(tmp_path):
-    """was3ig E-05: CLI --write with a missing source leaves pre-existing outputs untouched with no .001.bu."""
+    """12yir-yom19 E-05: CLI --write with a missing source leaves pre-existing outputs untouched with no .001.bu."""
     missing_src = tmp_path / "does_not_exist.txt"
     existing_dst = tmp_path / "keep_me.txt"
     existing_dst.write_bytes(b"do not overwrite\n")
@@ -562,7 +562,7 @@ def test_cli_write_missing_source_preserves_existing_destination_without_backup(
 
 @pytest.mark.parametrize("ext", [".gz", ".bz2", ".xz", ".zst"])
 def test_cli_compressed_formats_subprocess_roundtrip(tmp_path, ext):
-    """was3ig E-05: CLI --write and --read handle .gz, .bz2, .xz, and .zst cleanly via subprocess."""
+    """12yir-yom19 E-05: CLI --write and --read handle .gz, .bz2, .xz, and .zst cleanly via subprocess."""
     from openas import OpenAsReader
 
     payload_bytes = "cli compressed line 1 café\nline 2 日本語\nline 3\n".encode("utf-8")
@@ -604,7 +604,7 @@ def test_cli_compressed_formats_subprocess_roundtrip(tmp_path, ext):
 
 
 def test_cli_help_notes_examples_and_read_status_wording(tmp_path):
-    """n5d1ot E-03: --help surfaces .001.bu backups, sftp:// notes, openas examples, and --read prints 'Reading '."""
+    """51wat-mar27 E-03: --help surfaces .001.bu backups, sftp:// notes, openas examples, and --read prints 'Reading '."""
     res_help = subprocess.run(
         [sys.executable, "-m", "openas", "--help"],
         capture_output=True,
@@ -659,7 +659,7 @@ def test_cli_help_notes_examples_and_read_status_wording(tmp_path):
 
 @pytest.mark.parametrize("module_name", ["openas", "openas.openas"])
 def test_cli_operational_errors_formatted_without_traceback(tmp_path, module_name):
-    """n5d1ot E-04: Subprocess CLI operational failures exit 1 with concise redacted stderr and no traceback."""
+    """51wat-mar27 E-04: Subprocess CLI operational failures exit 1 with concise redacted stderr and no traceback."""
     src = tmp_path / "src.txt"
     src.write_text("hello\n", encoding="utf-8")
     corrupt_xz = tmp_path / "corrupt.xz"
@@ -708,7 +708,7 @@ def test_cli_operational_errors_formatted_without_traceback(tmp_path, module_nam
 
 
 def test_cli_main_operational_classification_redaction_and_internal_reraise(monkeypatch, capsys):
-    """n5d1ot E-04: _is_cli_operational_error and _cli_main cover codec/transport errors, redact URLs, and re-raise bugs."""
+    """51wat-mar27 E-04: _is_cli_operational_error and _cli_main cover codec/transport errors, redact URLs, and re-raise bugs."""
     import ftplib
     import importlib
     import lzma
@@ -776,7 +776,7 @@ def test_cli_main_operational_classification_redaction_and_internal_reraise(monk
 
 
 def test_cli_write_rejects_duplicate_destinations_and_redacts_credentials(tmp_path):
-    """kfvf7i E-05: CLI --write rejects duplicate resolved destinations (exit 2) without touching files or leaking secrets."""
+    """40son-pey86 E-05: CLI --write rejects duplicate resolved destinations (exit 2) without touching files or leaking secrets."""
     src = tmp_path / "src.txt"
     src.write_bytes(b"fresh payload\n")
     existing = tmp_path / "out.txt"
@@ -853,7 +853,7 @@ def test_cli_write_rejects_duplicate_destinations_and_redacts_credentials(tmp_pa
 
 
 def test_cli_write_distinct_local_symlinks_allowed_and_symlinked_parent_collides(tmp_path):
-    """kfvf7i E-05: Distinct local symlinks (link.txt vs real.txt) remain allowed while symlinked parent dirs collide."""
+    """40son-pey86 E-05: Distinct local symlinks (link.txt vs real.txt) remain allowed while symlinked parent dirs collide."""
     src = tmp_path / "src.txt"
     src.write_bytes(b"broadcast payload\n")
     real_dir = tmp_path / "real_dir"
@@ -898,7 +898,7 @@ def test_cli_write_distinct_local_symlinks_allowed_and_symlinked_parent_collides
 
 
 def test_cli_write_local_directory_prevalidation_leaves_earlier_destination_untouched(tmp_path):
-    """kfvf7i E-05: Existing local directory as 2nd destination raises IsADirectoryError before backing up 1st destination."""
+    """40son-pey86 E-05: Existing local directory as 2nd destination raises IsADirectoryError before backing up 1st destination."""
     src = tmp_path / "src.txt"
     src.write_bytes(b"new payload\n")
     first_dst = tmp_path / "first.txt"
@@ -919,7 +919,7 @@ def test_cli_write_local_directory_prevalidation_leaves_earlier_destination_unto
 
 
 def test_cli_no_backup_flag_and_default_backup(tmp_path):
-    """va1pd2 E-03: --write --no-backup overwrites without creating .001.bu while default --write rotates .001.bu."""
+    """72nip-per11 E-03: --write --no-backup overwrites without creating .001.bu while default --write rotates .001.bu."""
     src = tmp_path / "src.txt"
     src.write_bytes(b"new content\n")
 
@@ -964,7 +964,7 @@ def test_cli_no_backup_flag_and_default_backup(tmp_path):
 
 
 def test_cli_compresslevel_valid_and_invalid_prevalidation(tmp_path):
-    """va1pd2 E-03: --write -c / --compresslevel forwards compression levels and pre-validates before backups."""
+    """72nip-per11 E-03: --write -c / --compresslevel forwards compression levels and pre-validates before backups."""
     from openas import OpenAsReader
 
     payload = (b"compressible line 0123456789abcdef\n" * 400)
@@ -1022,7 +1022,7 @@ def test_cli_compresslevel_valid_and_invalid_prevalidation(tmp_path):
 
 
 def test_cli_timeout_validation_and_loopback_http(tmp_path):
-    """va1pd2 E-03: --timeout rejects invalid values (exit 1/2) before touching outputs and works over loopback HTTP."""
+    """72nip-per11 E-03: --timeout rejects invalid values (exit 1/2) before touching outputs and works over loopback HTTP."""
     import http.server
     import threading
 
@@ -1111,7 +1111,7 @@ def test_cli_timeout_validation_and_loopback_http(tmp_path):
 
 
 def test_cli_progress_flag_and_invalid_read_combinations(tmp_path):
-    """va1pd2 E-03: --read/--write --progress keep stdout summaries intact; --read rejects --no-backup and --compresslevel."""
+    """72nip-per11 E-03: --read/--write --progress keep stdout summaries intact; --read rejects --no-backup and --compresslevel."""
     import gzip
 
     payload = b"progress line 1\nprogress line 2\nprogress line 3\n"

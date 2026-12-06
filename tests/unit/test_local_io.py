@@ -290,7 +290,7 @@ def test_compressed_progress_tracks_raw_bytes(tmp_path, ext):
 
 
 def test_lazy_imports_and_ftp_session_wrapper_factory():
-    """PERF-06 / ckmclg E-05: import openas loads no optional stdlib/third-party modules; FTPSessionWrapper is internal to openas.openas."""
+    """PERF-06 / 40fay-noj91 E-05: import openas loads no optional stdlib/third-party modules; FTPSessionWrapper is internal to openas.openas."""
     script = (
         "import sys; "
         "before = set(sys.modules); "
@@ -505,7 +505,7 @@ def test_http_uncompressed_blank_line_not_truncated(monkeypatch):
 
 @pytest.mark.parametrize("ext", [".zst", ".gz", ".bz2", ".xz"])
 def test_local_compresslevel_default_and_explicit_roundtrip(tmp_path, ext):
-    """p1f3dc E-01: Local default (omitting None kwargs) and explicit compresslevel round-trips across all 4 formats."""
+    """81som-xar58 E-01: Local default (omitting None kwargs) and explicit compresslevel round-trips across all 4 formats."""
     payload = f"local compresslevel test for {ext} café\nsecond line\n"
     fp_default = tmp_path / f"default{ext}"
     fp_explicit = tmp_path / f"explicit{ext}"
@@ -560,7 +560,7 @@ def test_local_compresslevel_default_and_explicit_roundtrip(tmp_path, ext):
 
 
 def test_local_backup_fast_path_including_bare_relative_filename(tmp_path, monkeypatch):
-    """p1f3dc E-01: Local .001.bu fast-path avoids os.scandir, including for bare relative filenames."""
+    """81som-xar58 E-01: Local .001.bu fast-path avoids os.scandir, including for bare relative filenames."""
     monkeypatch.chdir(tmp_path)
     bare = "bare_relative.txt"
     with OpenAsWriter(bare).open(backup=True) as w:
@@ -585,7 +585,7 @@ def test_local_backup_fast_path_including_bare_relative_filename(tmp_path, monke
 
 
 def test_local_backup_500_single_scandir_and_exact_slot_matching(tmp_path):
-    """p1f3dc E-01: 500-backup single os.scandir slot selection (.501.bu) and exact 3-digit prefix/suffix matching."""
+    """81som-xar58 E-01: 500-backup single os.scandir slot selection (.501.bu) and exact 3-digit prefix/suffix matching."""
     target = tmp_path / "many.txt"
     target.write_text("current\n", encoding="utf-8")
     for idx in range(1, 501):
@@ -625,7 +625,7 @@ def test_local_backup_500_single_scandir_and_exact_slot_matching(tmp_path):
 
 
 def test_local_backup_999_cap_single_scandir_and_collision_safe_timestamp(tmp_path):
-    """p1f3dc E-01: 999-cap local backup scans once and increments past an existing timestamp collision."""
+    """81som-xar58 E-01: 999-cap local backup scans once and increments past an existing timestamp collision."""
     cap_dir = tmp_path / "cap999"
     cap_dir.mkdir()
     target = cap_dir / "cap.txt"
@@ -866,7 +866,7 @@ def test_local_binary_mode_all_formats_roundtrip_append_iter_and_progress(tmp_pa
 
 
 def test_local_crlf_and_mixed_newline_progress_reconciliation(tmp_path):
-    """iev841 E-03: Plain local text progress reconciles CRLF/CR at natural EOF without jumping early."""
+    """44guw-duv16 E-03: Plain local text progress reconciles CRLF/CR at natural EOF without jumping early."""
     crlf_fp = tmp_path / "crlf.txt"
     crlf_raw = b"alpha\r\nbeta\r\ngamma\r\n"
     crlf_fp.write_bytes(crlf_raw)
@@ -970,7 +970,7 @@ def test_local_crlf_and_mixed_newline_progress_reconciliation(tmp_path):
     ],
 )
 def test_repr_redacts_malformed_ipv6_urls_without_raising(bad_url, secret, expected_fragment):
-    """iev841 E-04: repr(OpenAsReader) and repr(OpenAsWriter) redact malformed URLs without raising ValueError."""
+    """44guw-duv16 E-04: repr(OpenAsReader) and repr(OpenAsWriter) redact malformed URLs without raising ValueError."""
     for obj in (OpenAsReader(bad_url), OpenAsWriter(bad_url)):
         rep = repr(obj)
         assert secret not in rep
@@ -979,7 +979,7 @@ def test_repr_redacts_malformed_ipv6_urls_without_raising(bad_url, secret, expec
 
 
 def test_openas_writer_repr_modes_open_and_closed(tmp_path):
-    """n5d1ot E-01: OpenAsWriter.__repr__ reports 'w', 'wb', 'a', 'ab' accurately when open and resets on close."""
+    """51wat-mar27 E-01: OpenAsWriter.__repr__ reports 'w', 'wb', 'a', 'ab' accurately when open and resets on close."""
     fp = tmp_path / "repr_modes.txt"
 
     # Unopened text and binary writers report closed with 'w' / 'wb'
@@ -1027,7 +1027,7 @@ def test_openas_writer_repr_modes_open_and_closed(tmp_path):
 @pytest.mark.parametrize("ext", [".gz", ".bz2", ".xz", ".zst"])
 @pytest.mark.parametrize("binary", [False, True])
 def test_compressed_progress_eof_before_close_early_break_and_mixed_reads(tmp_path, ext, binary):
-    """a224p3 E-02/E-03: _CountingByteStream flushes exact raw_size at EOF before close, on early break, and on mixed reads."""
+    """49sar-hiq37 E-02/E-03: _CountingByteStream flushes exact raw_size at EOF before close, on early break, and on mixed reads."""
     text_lines = [f"row-{i:05d}-café-" + ("0123456789abcdef" * 4) + "\n" for i in range(1500)]
     payload_text = "".join(text_lines)
     expected_lines = [line.encode("utf-8") for line in text_lines] if binary else text_lines
@@ -1081,7 +1081,7 @@ def test_compressed_progress_eof_before_close_early_break_and_mixed_reads(tmp_pa
 
 
 def test_counted_stream_open_header_bytes_not_double_counted(tmp_path):
-    """a224p3 E-03: Header bytes read during open() initialize tqdm once and are never double-counted."""
+    """49sar-hiq37 E-03: Header bytes read during open() initialize tqdm once and are never double-counted."""
     import io as _io
 
     raw_payload = b"HDR!line1\nline2\nline3\n"
@@ -1114,7 +1114,7 @@ def test_counted_stream_open_header_bytes_not_double_counted(tmp_path):
 @pytest.mark.parametrize("ext", [".txt", ".gz", ".bz2", ".xz", ".zst"])
 @pytest.mark.parametrize("binary", [False, True])
 def test_openas_reader_readlines_hints_binary_and_progress(tmp_path, ext, binary):
-    """a224p3 E-05: readlines() handles hint=-1/0/None/positive, binary mode, and show_progress=True without double-counting."""
+    """49sar-hiq37 E-05: readlines() handles hint=-1/0/None/positive, binary mode, and show_progress=True without double-counting."""
     lines = [f"line-{i:03d}-café-payload\n" for i in range(40)]
     expected = [line.encode("utf-8") for line in lines] if binary else lines
     fp = tmp_path / f"readlines_sample{ext}"
@@ -1188,7 +1188,7 @@ def test_openas_reader_readlines_hints_binary_and_progress(tmp_path, ext, binary
 def test_corrupt_and_truncated_compressed_streams_raise_and_close_handles(
     tmp_path, ext, kind, mode, show_progress
 ):
-    """was3ig E-03: Corrupt and truncated compressed streams raise codec errors and close all handles cleanly."""
+    """12yir-yom19 E-03: Corrupt and truncated compressed streams raise codec errors and close all handles cleanly."""
     import zlib
 
     sample_bytes = ("corrupt-or-truncated payload line 0123456789abcdef\n" * 200).encode("utf-8")
@@ -1231,7 +1231,7 @@ def test_corrupt_and_truncated_compressed_streams_raise_and_close_handles(
 @pytest.mark.parametrize("mode", ["r", "rb"])
 @pytest.mark.parametrize("show_progress", [False, True])
 def test_truncated_zst_stream_raises_and_closes_handles_without_resource_warning(tmp_path, mode, show_progress):
-    """hxile6: Truncated .zst streams raise EOFError across offsets, multi-frame, and skippable frames while closing handles."""
+    """94nuq-xog70: Truncated .zst streams raise EOFError across offsets, multi-frame, and skippable frames while closing handles."""
     import struct
 
     # 1. Exhaustive byte-offset truncation across default, checksum, no-content-size, RLE, and empty frames
@@ -1299,7 +1299,7 @@ def test_truncated_zst_stream_raises_and_closes_handles_without_resource_warning
 
 @pytest.mark.parametrize("ext", [".txt", ".gz", ".bz2", ".xz", ".zst"])
 def test_non_utf8_bytes_raise_unicode_decode_error_in_text_and_succeed_in_binary(tmp_path, ext):
-    """was3ig E-03: Non-UTF-8 bytes raise UnicodeDecodeError in 'r' mode (closing handles) and return raw bytes in 'rb'."""
+    """12yir-yom19 E-03: Non-UTF-8 bytes raise UnicodeDecodeError in 'r' mode (closing handles) and return raw bytes in 'rb'."""
     raw_bytes = b"valid prefix\n\xff\xfe\x80\x81invalid-utf8\n"
     fp = tmp_path / f"non_utf8{ext}"
     with openas(fp, "wb", backup=False) as w:
@@ -1318,7 +1318,7 @@ def test_non_utf8_bytes_raise_unicode_decode_error_in_text_and_succeed_in_binary
 
 
 def test_keyboard_interrupt_mid_open_cleans_up_local_handles(tmp_path):
-    """was3ig E-03: KeyboardInterrupt (BaseException) mid-open closes acquired local reader and writer handles."""
+    """12yir-yom19 E-03: KeyboardInterrupt (BaseException) mid-open closes acquired local reader and writer handles."""
     zst_fp = tmp_path / "ki_sample.zst"
     with openas(zst_fp, "w", backup=False) as w:
         w.write("hello interrupt\n")
@@ -1362,7 +1362,7 @@ def test_keyboard_interrupt_mid_open_cleans_up_local_handles(tmp_path):
 
 
 def test_openas_reader_close_flush_progress_error_alone_and_with_handle_close_error(tmp_path):
-    """was3ig E-03: OpenAsReader.close() closes every handle and propagates the primary _flush_progress error."""
+    """12yir-yom19 E-03: OpenAsReader.close() closes every handle and propagates the primary _flush_progress error."""
     fp = tmp_path / "flush_err.txt"
     fp.write_bytes(b"line 1\nline 2\nline 3\n")
 
@@ -1437,7 +1437,7 @@ def test_openas_reader_close_flush_progress_error_alone_and_with_handle_close_er
 
 @pytest.mark.parametrize("ext", [".gz", ".bz2", ".xz", ".zst"])
 def test_streaming_memory_bound_o1_tracemalloc(tmp_path, ext):
-    """was3ig E-04: Line-by-line streaming over 16 MiB stays O(1) in Python heap across all four codecs."""
+    """12yir-yom19 E-04: Line-by-line streaming over 16 MiB stays O(1) in Python heap across all four codecs."""
     import gc
     import tracemalloc
 
@@ -1501,7 +1501,7 @@ def test_streaming_memory_bound_o1_tracemalloc(tmp_path, ext):
 
 
 def test_local_backup_moves_broken_and_valid_symlinks_without_following(tmp_path, monkeypatch):
-    """kfvf7i E-02: Local backup=True moves broken and valid symlinks as symlinks across both link paths."""
+    """40son-pey86 E-02: Local backup=True moves broken and valid symlinks as symlinks across both link paths."""
     probe_link = tmp_path / "_symlink_probe"
     try:
         probe_link.symlink_to(tmp_path / "_probe_target")
@@ -1600,7 +1600,7 @@ def test_local_backup_moves_broken_and_valid_symlinks_without_following(tmp_path
 
 
 def test_keyboard_interrupt_in_close_and_flush_progress_closes_all_remaining_handles(tmp_path):
-    """kfvf7i E-03: KeyboardInterrupt in _flush_progress() or _close_handles() still closes all remaining handles."""
+    """40son-pey86 E-03: KeyboardInterrupt in _flush_progress() or _close_handles() still closes all remaining handles."""
     from openas.openas import _close_handles
 
     # 1. _close_handles: KeyboardInterrupt in first handle still closes all remaining handles
@@ -1686,7 +1686,7 @@ def test_keyboard_interrupt_in_close_and_flush_progress_closes_all_remaining_han
 
 
 def test_readinto_typed_buffers_and_zero_length_across_stream_adapters():
-    """kfvf7i E-04: Typed buffers (array('I')) and zero-length buffers work across all four stream adapters."""
+    """40son-pey86 E-04: Typed buffers (array('I')) and zero-length buffers work across all four stream adapters."""
     import array
     import io as _io
     from openas.openas import (
@@ -1813,7 +1813,7 @@ def test_readinto_typed_buffers_and_zero_length_across_stream_adapters():
 
 @pytest.mark.parametrize("ext", ["", ".gz", ".bz2", ".xz", ".zst"])
 def test_local_text_encoding_errors_newline_and_csv_writer(tmp_path, ext):
-    """ckmclg E-01: encoding='latin-1', errors='replace', newline='' (csv.writer), newline='\\n', and .encoding."""
+    """40fay-noj91 E-01: encoding='latin-1', errors='replace', newline='' (csv.writer), newline='\\n', and .encoding."""
     import csv
 
     # 1. latin-1 write/append/read round-trip and .encoding reporting
@@ -1862,7 +1862,7 @@ def test_local_text_encoding_errors_newline_and_csv_writer(tmp_path, ext):
 
 
 def test_local_plain_progress_with_non_utf8_errors_replace_and_newline(tmp_path):
-    """ckmclg E-01: Plain-local show_progress=True works with latin-1, ascii+errors='replace', and newline='' without error."""
+    """40fay-noj91 E-01: Plain-local show_progress=True works with latin-1, ascii+errors='replace', and newline='' without error."""
     import io as _io
 
     # 1. latin-1 with show_progress=True tracks exact byte length
@@ -1941,7 +1941,7 @@ def test_local_plain_progress_with_non_utf8_errors_replace_and_newline(tmp_path)
 
 @pytest.mark.parametrize("ext", ["", ".gz", ".zst"])
 def test_openas_reader_textiowrapper_composability_read1_and_flush(tmp_path, ext):
-    """ckmclg E-02: io.TextIOWrapper(openas(path, 'rb')) composes cleanly with zero ResourceWarning, plus flush/read1."""
+    """40fay-noj91 E-02: io.TextIOWrapper(openas(path, 'rb')) composes cleanly with zero ResourceWarning, plus flush/read1."""
     import io as _io
 
     fp = tmp_path / f"compose{ext or '.txt'}"
@@ -2020,7 +2020,7 @@ def test_openas_reader_textiowrapper_composability_read1_and_flush(tmp_path, ext
 
 
 def test_counting_write_stream_progress_typed_buffers_and_none_return():
-    """va1pd2 E-01: _CountingWriteStream handles typed buffers, None returns, 64 KiB batching, flush, and close."""
+    """72nip-per11 E-01: _CountingWriteStream handles typed buffers, None returns, 64 KiB batching, flush, and close."""
     import array
     import io as _io
     from openas.openas import _CountingWriteStream
@@ -2111,7 +2111,7 @@ def test_counting_write_stream_progress_typed_buffers_and_none_return():
 @pytest.mark.parametrize("ext", ["", ".gz", ".bz2", ".xz", ".zst"])
 @pytest.mark.parametrize("binary", [False, True])
 def test_local_writer_progress_all_formats_write_append_and_encoding(tmp_path, ext, binary):
-    """va1pd2 E-01: OpenAsWriter(show_progress=True) tracks exact raw disk bytes (including trailers) on write and append."""
+    """72nip-per11 E-01: OpenAsWriter(show_progress=True) tracks exact raw disk bytes (including trailers) on write and append."""
     # Payload large enough to exceed 64 KiB in plain mode and produce multi-block compressed streams with trailers.
     lines_text = [f"row-{i:05d}-café-{i % 97:02d}-" + ("0123456789abcdef" * 4) + "\n" for i in range(1200)]
     payload_text = "".join(lines_text)
@@ -2165,7 +2165,7 @@ def test_local_writer_progress_all_formats_write_append_and_encoding(tmp_path, e
 
 
 def test_local_writer_progress_error_teardown_keyboard_interrupt_and_zero_overhead(tmp_path):
-    """va1pd2 E-01: Early-open/close errors and KeyboardInterrupt close all writer handles cleanly; show_progress=False keeps fast path."""
+    """72nip-per11 E-01: Early-open/close errors and KeyboardInterrupt close all writer handles cleanly; show_progress=False keeps fast path."""
     import tqdm as tqdm_mod
 
     # 1. Zero-overhead fast path when show_progress=False

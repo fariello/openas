@@ -17,7 +17,7 @@ from openas.openas import _get_http_session, _normalized_path
 
 def test_ssh_routing():
     """
-    was3ig E-02: Enforce Paramiko RejectPolicy contract for both OpenAsReader and OpenAsWriter
+    12yir-yom19 E-02: Enforce Paramiko RejectPolicy contract for both OpenAsReader and OpenAsWriter
     (load_system_host_keys called, set_missing_host_key_policy never called) and verify real
     paramiko.SSHClient defaults to RejectPolicy.
     """
@@ -70,7 +70,7 @@ def test_ssh_routing():
 
 @patch('paramiko.SSHClient')
 def test_sftp_backup_five_collision_retry_exhaustion_closes_handles(mock_ssh):
-    """was3ig E-02: Exhausting the 5-retry SFTP backup collision loop propagates OSError and closes handles."""
+    """12yir-yom19 E-02: Exhausting the 5-retry SFTP backup collision loop propagates OSError and closes handles."""
     import stat
 
     client = MagicMock()
@@ -247,7 +247,7 @@ def test_sftp_read_port_stat_and_utf8_decompression(mock_ssh):
 
 @patch('paramiko.SSHClient')
 def test_sftp_prefetch_guard_when_stat_fails_or_size_none(mock_ssh):
-    """a224p3 E-01: Never call unbounded prefetch(); fall back to sequential read() on stat error, None, <=0, or no readv."""
+    """49sar-hiq37 E-01: Never call unbounded prefetch(); fall back to sequential read() on stat error, None, <=0, or no readv."""
     client = MagicMock()
     sftp = MagicMock()
     mock_ssh.return_value = client
@@ -401,7 +401,7 @@ def _decompress_bytes(raw: bytes, ext: str) -> str:
 @pytest.mark.parametrize("ext", [".zst", ".gz", ".bz2", ".xz"])
 @pytest.mark.parametrize("compresslevel", [None, 2])
 def test_remote_compresslevel_default_and_explicit(protocol, ext, compresslevel):
-    """p1f3dc E-01(a): Default (omitting None kwargs) and explicit compresslevel forwarding on SFTP and FTP."""
+    """81som-xar58 E-01(a): Default (omitting None kwargs) and explicit compresslevel forwarding on SFTP and FTP."""
     buf = _InspectableBytesIO()
     payload = f"remote {protocol} {ext} level={compresslevel} café\n"
     url = f"{protocol}://user:pass@host/dir/out{ext}"
@@ -459,7 +459,7 @@ def test_remote_compresslevel_default_and_explicit(protocol, ext, compresslevel)
 
 @patch("paramiko.SSHClient")
 def test_sftp_backup_rotation_fast_path_500_posix_and_999_cap(mock_ssh):
-    """p1f3dc E-01(b): SFTP .001.bu fast-path, single listdir for 500 backups, POSIX split, and 999-cap fallback."""
+    """81som-xar58 E-01(b): SFTP .001.bu fast-path, single listdir for 500 backups, POSIX split, and 999-cap fallback."""
     client = MagicMock()
     sftp = MagicMock()
     mock_ssh.return_value = client
@@ -512,7 +512,7 @@ def test_sftp_backup_rotation_fast_path_500_posix_and_999_cap(mock_ssh):
 
 @patch("ftputil.FTPHost")
 def test_ftp_backup_rotation_fast_path_500_posix_and_999_cap(mock_host):
-    """p1f3dc E-01(b): FTP .001.bu fast-path, single listdir for 500 backups, POSIX split, and 999-cap fallback."""
+    """81som-xar58 E-01(b): FTP .001.bu fast-path, single listdir for 500 backups, POSIX split, and 999-cap fallback."""
     host = MagicMock()
     mock_host.return_value = host
 
@@ -558,7 +558,7 @@ def test_ftp_backup_rotation_fast_path_500_posix_and_999_cap(mock_host):
 
 @patch("paramiko.SSHClient")
 def test_sftp_read_prefetch_fallback_cached_size_and_idempotent_close(mock_ssh):
-    """a224p3 E-01: Bounded SFTP readv(), <3.3 TypeError fallback, cached _get_file_size, and idempotent/error close."""
+    """49sar-hiq37 E-01: Bounded SFTP readv(), <3.3 TypeError fallback, cached _get_file_size, and idempotent/error close."""
     client = MagicMock()
     sftp = MagicMock()
     mock_ssh.return_value = client
@@ -669,7 +669,7 @@ def test_sftp_read_prefetch_fallback_cached_size_and_idempotent_close(mock_ssh):
 @pytest.mark.parametrize("ext", [".zst", ".gz", ".bz2", ".xz"])
 @pytest.mark.parametrize("append,expected_mode", [(False, "wb"), (True, "ab")])
 def test_sftp_compressed_writes_binary_mode_and_pipelined(mock_ssh, ext, append, expected_mode):
-    """p1f3dc E-01(c): Compressed SSH writes open in binary mode ('wb'/'ab') and call set_pipelined(True)."""
+    """81som-xar58 E-01(c): Compressed SSH writes open in binary mode ('wb'/'ab') and call set_pipelined(True)."""
     client = MagicMock()
     sftp = MagicMock()
     mock_ssh.return_value = client
@@ -690,7 +690,7 @@ def test_sftp_compressed_writes_binary_mode_and_pipelined(mock_ssh, ext, append,
 
 @patch("paramiko.SSHClient")
 def test_sftp_writer_close_idempotent_and_error_paths(mock_ssh):
-    """p1f3dc E-01(c): OpenAsWriter.close() idempotently closes all SFTP/SSH handles including on error paths."""
+    """81som-xar58 E-01(c): OpenAsWriter.close() idempotently closes all SFTP/SSH handles including on error paths."""
     client = MagicMock()
     sftp = MagicMock()
     mock_ssh.return_value = client
@@ -745,7 +745,7 @@ def test_sftp_writer_close_idempotent_and_error_paths(mock_ssh):
 
 
 def test_http_session_thread_local_reuse_and_cookie_disabled():
-    """p1f3dc E-01(d): Per-thread _get_http_session() reuse and disabled cookie persistence."""
+    """81som-xar58 E-01(d): Per-thread _get_http_session() reuse and disabled cookie persistence."""
     main_s1 = _get_http_session()
     main_s2 = _get_http_session()
     assert isinstance(main_s1, requests.Session)
@@ -813,7 +813,7 @@ def test_http_session_thread_local_reuse_and_cookie_disabled():
 
 @patch("requests.Session.get")
 def test_http_early_iteration_exit_closes_response(mock_get):
-    """p1f3dc E-01(d): Early iteration exit on HTTP stream closes the response and raw handle."""
+    """81som-xar58 E-01(d): Early iteration exit on HTTP stream closes the response and raw handle."""
     raw = io.BytesIO(b"line1\nline2\nline3\nline4\n")
     mock_response = MagicMock()
     mock_response.headers = {"Content-Length": "24"}
@@ -842,7 +842,7 @@ class _TrackedHttpRaw(io.BytesIO):
 @patch("requests.Session.get")
 @pytest.mark.parametrize("ext", ["", ".gz", ".bz2", ".xz", ".zst"])
 def test_http_decode_content_only_on_uncompressed(mock_get, ext):
-    """p1f3dc E-01(d): decode_content = True is set strictly on uncompressed HTTP responses."""
+    """81som-xar58 E-01(d): decode_content = True is set strictly on uncompressed HTTP responses."""
     text = "http stream line 1\nhttp stream line 2\n"
     raw_bytes = text.encode("utf-8")
     if ext == ".gz":
@@ -1218,7 +1218,7 @@ def test_remote_binary_mode_http_ftp_and_sftp(ext):
 
 
 def test_percent_encoded_remote_gz_uses_gzip_codec():
-    """iev841 E-01: Percent-encoded .gz in SFTP and HTTPS URLs selects gzip codec and identity Accept-Encoding."""
+    """44guw-duv16 E-01: Percent-encoded .gz in SFTP and HTTPS URLs selects gzip codec and identity Accept-Encoding."""
     payload = "percent-encoded gzip line 1\nline 2\n"
 
     with patch("paramiko.SSHClient") as mock_ssh:
@@ -1256,7 +1256,7 @@ def test_percent_encoded_remote_gz_uses_gzip_codec():
 
 @patch("paramiko.SSHClient")
 def test_sftp_backup_rejects_remote_directory_and_closes_handles(mock_ssh):
-    """iev841 E-02: SFTP backup=True raises IsADirectoryError on existing remote directories without renaming."""
+    """44guw-duv16 E-02: SFTP backup=True raises IsADirectoryError on existing remote directories without renaming."""
     import stat
 
     for opener in (
@@ -1283,7 +1283,7 @@ def test_sftp_backup_rejects_remote_directory_and_closes_handles(mock_ssh):
 
 @patch("ftputil.FTPHost")
 def test_ftp_backup_rejects_remote_directory_and_closes_handles(mock_host):
-    """iev841 E-02: FTP backup=True raises IsADirectoryError on existing remote directories without renaming."""
+    """44guw-duv16 E-02: FTP backup=True raises IsADirectoryError on existing remote directories without renaming."""
     for opener in (
         lambda url: openas(url, "w", backup=True),
         lambda url: OpenAsWriter(url).open(backup=True),
@@ -1303,7 +1303,7 @@ def test_ftp_backup_rejects_remote_directory_and_closes_handles(mock_host):
 
 @patch("paramiko.SSHClient")
 def test_sftp_bounded_readv_multi_window_early_break_truncation_and_compressed_teardown(mock_ssh):
-    """a224p3 E-01: Bounded 4 MiB readv windows, sub-chunking, early break, truncation, and compressed close."""
+    """49sar-hiq37 E-01: Bounded 4 MiB readv windows, sub-chunking, early break, truncation, and compressed close."""
     from openas.openas import _BoundedSFTPReadStream
 
     window_bytes = 4 * 1024 * 1024
@@ -1455,7 +1455,7 @@ def test_sftp_bounded_readv_multi_window_early_break_truncation_and_compressed_t
 
 
 def test_http_real_server_all_formats_text_and_binary():
-    """was3ig E-01: Real loopback ThreadingHTTPServer verifies all 5 formats in 'r' and 'rb' modes."""
+    """12yir-yom19 E-01: Real loopback ThreadingHTTPServer verifies all 5 formats in 'r' and 'rb' modes."""
     text_payload = "server line 1 café\nserver line 2 日本語\n"
     text_bytes = text_payload.encode("utf-8")
     bin_payload = b"\x00\xff\xfe\x80bin-line-1\n\xde\xad\xbe\xefbin-line-2\n"
@@ -1530,7 +1530,7 @@ def test_http_real_server_all_formats_text_and_binary():
 
 
 def test_http_real_server_http11_chunked_gzip_encoding_and_404():
-    """was3ig E-01: HTTP/1.1 handler tests chunked transfer, Content-Encoding: gzip, and 404 cleanup."""
+    """12yir-yom19 E-01: HTTP/1.1 handler tests chunked transfer, Content-Encoding: gzip, and 404 cleanup."""
     chunked_parts = ["chunk-one café\n".encode("utf-8"), b"chunk-two\n", b"chunk-three\n"]
     chunked_full = b"".join(chunked_parts)
     encoded_plain = "gzip-encoded line 1 café\ngzip-encoded line 2\n"
@@ -1622,7 +1622,7 @@ def test_http_real_server_http11_chunked_gzip_encoding_and_404():
 
 
 def test_close_registered_http_sessions_isolated_and_exception_safe(monkeypatch):
-    """was3ig E-01: _close_registered_http_sessions closes all registered sessions despite close() errors without touching live session."""
+    """12yir-yom19 E-01: _close_registered_http_sessions closes all registered sessions despite close() errors without touching live session."""
     import sys
 
     openas_mod = sys.modules["openas.openas"]
@@ -1656,7 +1656,7 @@ def test_close_registered_http_sessions_isolated_and_exception_safe(monkeypatch)
 
 
 def test_keyboard_interrupt_mid_open_cleans_up_remote_handles():
-    """was3ig E-03: KeyboardInterrupt (BaseException) mid-open closes acquired HTTP, FTP, and SFTP handles."""
+    """12yir-yom19 E-03: KeyboardInterrupt (BaseException) mid-open closes acquired HTTP, FTP, and SFTP handles."""
     # 1. OpenAsReader HTTP: KeyboardInterrupt in raise_for_status() and in post-wrap _get_file_size()
     with patch("requests.Session.get") as mock_get:
         resp1 = MagicMock()
@@ -1757,7 +1757,7 @@ def test_keyboard_interrupt_mid_open_cleans_up_remote_handles():
 
 @pytest.mark.parametrize("mode", ["r", "rb"])
 def test_remote_truncated_zst_raises_and_closes_handles_across_http_ftp_and_sftp(mode):
-    """hxile6: Truncated .zst streams raise EOFError and close handles cleanly across HTTP, FTP, and SFTP."""
+    """94nuq-xog70: Truncated .zst streams raise EOFError and close handles cleanly across HTTP, FTP, and SFTP."""
     sample = ("remote truncated zst payload line 0123456789abcdef\n" * 200).encode("utf-8")
     full_wire = zstd.ZstdCompressor(write_checksum=True).compress(sample)
     trunc_wire = full_wire[: max(10, len(full_wire) // 2)]
@@ -1840,7 +1840,7 @@ def test_remote_truncated_zst_raises_and_closes_handles_across_http_ftp_and_sftp
 
 
 def test_semicolon_url_paths_preserved_across_sftp_and_http_and_empty_http_path_allowed():
-    """kfvf7i E-01: Semicolons stay part of URL paths (urlsplit) and empty HTTP/HTTPS paths remain allowed."""
+    """40son-pey86 E-01: Semicolons stay part of URL paths (urlsplit) and empty HTTP/HTTPS paths remain allowed."""
     payload = "semicolon path line 1\nline 2\n"
     gz_wire = gzip.compress(payload.encode("utf-8"))
 
@@ -1900,7 +1900,7 @@ def test_semicolon_url_paths_preserved_across_sftp_and_http_and_empty_http_path_
 
 
 def test_exited_thread_http_session_reclaimed_and_closed_after_gc():
-    """kfvf7i E-03: Exited worker thread's HTTP session is closed and removed from _http_sessions_registry after gc.collect()."""
+    """40son-pey86 E-03: Exited worker thread's HTTP session is closed and removed from _http_sessions_registry after gc.collect()."""
     import gc
     import sys
 
@@ -1939,7 +1939,7 @@ def test_exited_thread_http_session_reclaimed_and_closed_after_gc():
 
 @pytest.mark.parametrize("ext", ["", ".gz", ".bz2", ".xz", ".zst"])
 def test_remote_text_encoding_errors_and_newline_http_ftp_sftp(ext):
-    """ckmclg E-01: HTTP, FTP, and SFTP forward encoding, errors, and newline on reads and writes."""
+    """40fay-noj91 E-01: HTTP, FTP, and SFTP forward encoding, errors, and newline on reads and writes."""
     latin_text = "café\nnaïve\n"
     latin_lf_bytes = latin_text.encode("latin-1")
     dirty_bytes = b"good-\xff-end\r\n"
@@ -2036,7 +2036,7 @@ def test_remote_text_encoding_errors_and_newline_http_ftp_sftp(ext):
 
 
 def test_http_custom_headers_accept_encoding_isolation_and_repr():
-    """ckmclg E-03: Custom HTTP headers, Accept-Encoding preservation/override, defensive copy, session isolation, and repr."""
+    """40fay-noj91 E-03: Custom HTTP headers, Accept-Encoding preservation/override, defensive copy, session isolation, and repr."""
     plain_body = b"hello headers\n"
     gz_body = gzip.compress(b"hello gz headers\n")
     recorded = []
@@ -2118,7 +2118,7 @@ def test_http_custom_headers_accept_encoding_isolation_and_repr():
 
 @patch("paramiko.SSHClient")
 def test_ssh_key_filename_forwarding_omission_and_repr(mock_ssh, tmp_path):
-    """ckmclg E-04: key_filename (str, Path, sequence) forwards to Paramiko connect(), omitted when None and in repr()."""
+    """40fay-noj91 E-04: key_filename (str, Path, sequence) forwards to Paramiko connect(), omitted when None and in repr()."""
     from pathlib import Path
 
     key1 = tmp_path / "deploy_ed25519"
@@ -2186,7 +2186,7 @@ def test_ssh_key_filename_forwarding_omission_and_repr(mock_ssh, tmp_path):
 @pytest.mark.parametrize("ext", ["", ".gz", ".bz2", ".xz", ".zst"])
 @pytest.mark.parametrize("binary", [False, True])
 def test_remote_writer_progress_ftp_and_sftp_exact_raw_bytes(ext, binary):
-    """va1pd2 E-01: OpenAsWriter(show_progress=True) tracks exact raw wire bytes across FTP and SFTP writes/appends."""
+    """72nip-per11 E-01: OpenAsWriter(show_progress=True) tracks exact raw wire bytes across FTP and SFTP writes/appends."""
     text_payload = ("remote writer progress café 0123456789abcdef\n" * 60)
     bytes_payload = text_payload.encode("utf-8")
     append_text = "remote appended line\n"
@@ -2269,7 +2269,7 @@ def test_remote_writer_progress_ftp_and_sftp_exact_raw_bytes(ext, binary):
 
 
 def test_remote_writer_progress_keyboard_interrupt_cleanup():
-    """va1pd2 E-01: KeyboardInterrupt during tqdm init on FTP/SFTP writers closes all transport handles once."""
+    """72nip-per11 E-01: KeyboardInterrupt during tqdm init on FTP/SFTP writers closes all transport handles once."""
     import tqdm as tqdm_mod
 
     # 1. FTP writer mid-open KeyboardInterrupt
