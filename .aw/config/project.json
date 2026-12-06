@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "preset": "public-target-private-companion",
+  "role": "target",
+  "placements": {
+    "system": "target-tracked",
+    "config_project": "companion-tracked",
+    "config_local": "home-untracked",
+    "state_durable": "companion-tracked",
+    "state_runtime": "home-untracked",
+    "records": "companion-tracked"
+  },
+  "git_policies": {
+    "system": "target-git",
+    "config_project": "companion-git",
+    "config_local": "untracked",
+    "state_durable": "companion-git",
+    "state_runtime": "untracked",
+    "records": "companion-git"
+  },
+  "enabled_hosts": [
+    "opencode",
+    "claude",
+    "antigravity"
+  ],
+  "non_secret_consent": {},
+  "delivery_mode": "tracked",
+  "records_backend": "companion",
+  "cutovers": {
+    "spec_id6": "2026-11-21",
+    "dependency_schema": "2026-11-21",
+    "carrier_obligations": "2026-11-21",
+    "setid_length": "2026-11-21",
+    "prompt_id6": "2026-11-21",
+    "walkthrough_id6": "2026-11-21",
+    "release_gate_at_rest": "2026-11-21",
+    "graduation_ready": "2026-11-21",
+    "spec_requirement_ids": "2026-11-21",
+    "ipd_begin_receipt": "2026-11-21",
+    "ipd_plan_format": "2026-11-21"
+  },
+  "metadata_schema": 1
+}
